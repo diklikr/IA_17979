@@ -5,9 +5,21 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/GameScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/FinalGameScenes/StartMenu.unity
+    guid: e28c63d9ece3fd3489950a993ed51239
+  - enabled: 1
+    path: Assets/Scenes/FinalGameScenes/Level.unity
+    guid: 9e9897a4c4f274b41b13b28836402abe
+  - enabled: 1
+    path: Assets/Scenes/FinalGameScenes/Victory.unity
+    guid: 606fab7d973585a4e8c9cdffc9ba193d
+  - enabled: 1
+    path: Assets/Scenes/FinalGameScenes/GameOver.unity
+    guid: d0c575cbd2a96cb4fbc95a93ad359f83
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

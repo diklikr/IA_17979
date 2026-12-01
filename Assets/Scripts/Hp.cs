@@ -1,25 +1,46 @@
+using System;
 using UnityEngine;
 
 public class Hp : MonoBehaviour
 {
-    [SerializeField] float maxHealth;
-    float currHealth;
-    void Start()
+    [SerializeField, Min(1f)] float maxHealth = 100f;
+
+    float currentHealth;
+
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+
+    public event Action<float> HealthChanged;
+    public event Action Died;
+
+    void Awake()
     {
-        Restart();
+        HpRestart();
     }
-    
+
     public void TakeDamage(float damage)
     {
-        currHealth = currHealth - damage;
-        if(currHealth <= 0)
+        if (damage <= 0f || float.IsNaN(damage) || float.IsInfinity(damage))
         {
-            //die
+            return;
+        }
+
+        if (currentHealth <= 0f) return;
+
+        currentHealth = Mathf.Max(0f, currentHealth - damage);
+        HealthChanged?.Invoke(currentHealth);
+
+        Debug.Log($"{name} health: {currentHealth}/{maxHealth}", this);
+
+        if (currentHealth <= 0f)
+        {
+            Died?.Invoke();
+            Destroy(gameObject);
         }
     }
 
-    public void Restart()
+    public void HpRestart()
     {
-        currHealth = maxHealth;
+        currentHealth = maxHealth;
     }
 }
