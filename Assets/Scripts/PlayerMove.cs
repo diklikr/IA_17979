@@ -10,7 +10,6 @@ public class PlayerMove : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 8f;
     public float jumpForce = 7f;
-    public float turnSpeed = 15f;
 
     [Header("Ground Check")]
     public Transform groundCheck;
@@ -39,8 +38,11 @@ public class PlayerMove : MonoBehaviour
 
     void Update()
     {
-        // A/D = X, W/S = Z
-        moveDir = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        moveDir = new Vector3(
+            Input.GetAxisRaw("Horizontal"),
+            0f,
+            Input.GetAxisRaw("Vertical")
+        );
         if (moveDir.sqrMagnitude > 1f) moveDir.Normalize();
 
         jumpPressed = Input.GetButtonDown("Jump");
@@ -48,7 +50,6 @@ public class PlayerMove : MonoBehaviour
 
         stateTimer += Time.deltaTime;
         UpdateState();
-        FaceMoveDirection();
     }
 
     void FixedUpdate()
@@ -61,7 +62,7 @@ public class PlayerMove : MonoBehaviour
                 break;
             case State.Move:
             case State.Jump:
-                SetHorizontal(moveDir * moveSpeed);
+                SetHorizontal(transform.TransformDirection(moveDir) * moveSpeed);
                 break;
             case State.Dash:
                 break;
@@ -93,6 +94,7 @@ public class PlayerMove : MonoBehaviour
                 if (stateTimer >= attackDuration)
                     ChangeState(Moving ? State.Move : State.Idle);
                 break;
+
             case State.Dash:
                 break;
         }
@@ -124,14 +126,16 @@ public class PlayerMove : MonoBehaviour
 
     void OnExit(State s)
     {
-
     }
 
     void Attack()
     {
-        if(enemy.GetComponent<IEnemy>() != null)
-        { enemy.GetComponent<IEnemy>().setHealth(damage); }
+        if (enemy.GetComponent<IEnemy>() != null)
+        {
+            enemy.GetComponent<IEnemy>().setHealth(damage);
+        }
     }
+
     void SetHorizontal(Vector3 horizontal)
     {
         var v = rb.linearVelocity;
@@ -140,15 +144,12 @@ public class PlayerMove : MonoBehaviour
         rb.linearVelocity = v;
     }
 
-    void FaceMoveDirection()
-    {
-        if (!Moving || Current == State.Attack) return;
-        var target = Quaternion.LookRotation(moveDir, Vector3.up);
-        transform.rotation = Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
-    }
-
     bool IsGrounded()
     {
-        return Physics.CheckSphere(groundCheck.position, groundRadius, LayerMask.GetMask("Ground"));
+        return Physics.CheckSphere(
+            groundCheck.position,
+            groundRadius,
+            LayerMask.GetMask("Ground")
+        );
     }
 }

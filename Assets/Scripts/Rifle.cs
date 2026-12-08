@@ -31,4 +31,12 @@ public class Rifle : MonoBehaviour
         bullet.Initialize(transform, direction, damage);
         nextShotTime = Time.time + fireInterval;
     }
+    private void OnDrawGizmos()
+    {
+        if (muzzle != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(muzzle.position, muzzle.position + muzzle.forward);
+        }
+    }
 }

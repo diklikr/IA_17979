@@ -42,5 +42,6 @@ public class Hp : MonoBehaviour
     public void HpRestart()
     {
         currentHealth = maxHealth;
+        HealthChanged?.Invoke(currentHealth);
     }
 }
