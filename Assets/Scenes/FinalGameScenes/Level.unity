@@ -1916,6 +1916,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7225992419663714692, guid: 3821f57df88ffc245b78ae9611f916c5, type: 3}
   m_PrefabInstance: {fileID: 3296358370969883685}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1019437114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1019437106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417fc81d5f848134cbf0005deae3b53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hp
+  maxHealth: 45
 --- !u!1001 &1202192170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3894,6 +3907,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1019437106}
     - target: {fileID: 4964950047887557712, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
+      propertyPath: damage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4964950047887557712, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
       propertyPath: groundCheck
       value: 
       objectReference: {fileID: 1702515149}
@@ -4015,7 +4032,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7225992419663714692, guid: 3821f57df88ffc245b78ae9611f916c5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1019437114}
   m_SourcePrefab: {fileID: 100100000, guid: 3821f57df88ffc245b78ae9611f916c5, type: 3}
 --- !u!1001 &3844561556476687778
 PrefabInstance:
@@ -4072,6 +4092,10 @@ PrefabInstance:
     - target: {fileID: 1397769174208741123, guid: 6a9fd57ed049cd54989f70447eb5b8c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3930668096966668240, guid: 6a9fd57ed049cd54989f70447eb5b8c0, type: 3}
+      propertyPath: maxHealth
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 4822977340216558038, guid: 6a9fd57ed049cd54989f70447eb5b8c0, type: 3}
       propertyPath: m_Name

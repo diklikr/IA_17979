@@ -6,15 +6,16 @@ TagManager:
   tags:
   - Ground
   - Enemy
+  - dead
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Bot
   - Water
   - UI
   - 
-  - 
+  - Obstocul
   - 
   - 
   - 
