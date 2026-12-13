@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class PlayerCtrl : MonoBehaviour
 {
-    Rifle rifle;
+    [SerializeField] Rifle rifle;
 
     void Awake()
     {
-        rifle = GetComponent<Rifle>();
+        if(rifle == null) rifle = GetComponent<Rifle>();
     }
 
     void Update()
@@ -19,6 +19,6 @@ public class PlayerCtrl : MonoBehaviour
 
     public void Shoot()
     {
-        rifle.Shoot(transform.forward);
+        rifle.Shoot(transform);
     }
 }

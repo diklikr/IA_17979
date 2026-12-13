@@ -9,26 +9,19 @@ public class Rifle : MonoBehaviour
 
     float nextShotTime;
 
-    public void Shoot(Vector3 direction)
+    public void Shoot(Transform owner)
     {
         if (!isActiveAndEnabled || Time.time < nextShotTime) return;
 
-        if (bulletPrefab == null)
+        if (bulletPrefab == null || muzzle == null)
         {
+            Debug.LogError("Assign the bullet prefab and muzzle.", this);
             return;
         }
 
-        if (direction.sqrMagnitude < 0.0001f) return;
+        Bullet bullet = Instantiate(bulletPrefab, muzzle.position, muzzle.rotation);
+        bullet.Initialize(owner, muzzle.forward, damage);
 
-        Vector3 position = muzzle != null ? muzzle.position : transform.position;
-
-        Bullet bullet = Instantiate(
-            bulletPrefab,
-            position,
-            Quaternion.LookRotation(direction)
-        );
-
-        bullet.Initialize(transform, direction, damage);
         nextShotTime = Time.time + fireInterval;
     }
     private void OnDrawGizmos()

@@ -209,6 +209,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4155689980893421632, guid: 1014c2159f58f6845a8e038d1d3659a3, type: 3}
   m_PrefabInstance: {fileID: 5443360694508575137}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &102373265 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5781573631167227548, guid: 1014c2159f58f6845a8e038d1d3659a3, type: 3}
+  m_PrefabInstance: {fileID: 5443360694508575137}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f152a072fa40e4f97950de47466071, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rifle
 --- !u!1001 &152165255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3958,6 +3969,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8939506070257075118, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
+      propertyPath: rifle
+      value: 
+      objectReference: {fileID: 102373265}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
