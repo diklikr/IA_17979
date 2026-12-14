@@ -1,10 +1,10 @@
 tree("Root")
 	fallback
 		sequence
-			isLowHealth
-			isPlayerInRange
-			Flee
+			JugadorDetectado
+			RiesgoAlto
+			BuscarCobertura
 		sequence
-			isPlayerInRange
-			Chase
-		Patrol
+			JugadorDetectado
+			AtacarJugador
+		EsperarJugador

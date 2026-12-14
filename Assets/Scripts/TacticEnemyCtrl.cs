@@ -1,57 +1,107 @@
-using UnityEngine;
-using UnityEngine.AI;
 using Panda;
+using UnityEngine;
 
+[RequireComponent(typeof(EnemyTacticalAgent), typeof(Hp))]
 public class TacticEnemyCtrl : MonoBehaviour, IEnemy
 {
     public Transform player;
-    public float health;
+    [Min(0.1f)] public float detectionRange = 10f;
+    [Range(0f, 1f)] public float riskToCover = 0.55f;
+    [Range(0f, 1f)] public float riskToLeaveCover = 0.4f;
 
-    public NavMeshAgent agent;
-    public TTactics tactics;
+    EnemyTacticalAgent tactical;
+    bool takingCover;
+    bool ready;
 
-    public float lowHealthThresh = 30f;
-
-    [Task]
-    public bool isLowHealth()
-    { return health < lowHealthThresh; }
-
-    [Task]
-    public void MoveToAttackPoint()
+    void Start()
     {
-        Transform point = tactics.GetBestPoint(TAState.Attack);
-        if (point != null)
-        {
-            Task.current.Fail();
-        }
-
-        agent.SetDestination(point.position);
-        if (!agent.pathPending && agent.remainingDistance < 1.5f)
-        {
-            Task.current.Succeed();
-        }
-
+        tactical = GetComponent<EnemyTacticalAgent>();
+        Configure();
     }
-    [Task]
-    public void MoveToSafePoint()
+
+    void OnEnable()
     {
-        Transform point = tactics.GetBestPoint(TAState.Flee);
-        if(point != null) { Task.current.Fail(); }
-        agent.SetDestination(point.position);
-        if(!agent.pathPending && agent.remainingDistance < 1.5f)
+        if (tactical != null) Configure();
+    }
+
+    void Configure()
+    {
+        tactical.detectionRange = detectionRange;
+        ready = tactical.Initialize(player);
+        if (!ready) enabled = false;
+    }
+
+    [Task]
+    public bool SaludCritica()
+    {
+        return ready && isActiveAndEnabled && tactical.isActiveAndEnabled &&
+            player != null && tactical.Health01 < 0.5f;
+    }
+
+    [Task]
+    public void Huir()
+    {
+        if (!ready || !isActiveAndEnabled || !tactical.isActiveAndEnabled || player == null)
         {
-            Task.current.Succeed();
+            Panda.Task.current.Fail();
+            return;
         }
+        takingCover = true;
+        tactical.TakeCover(true);
+        Panda.Task.current.Succeed();
     }
+
     [Task]
-    public void Attack()
+    public bool JugadorDetectado()
     {
-        Debug.Log("Atacando");
-        Task.current.Succeed();
+        return ready && isActiveAndEnabled && tactical.isActiveAndEnabled &&
+            player != null && tactical.PlayerInRange;
     }
+
     [Task]
-    public void Idle()
+    public bool RiesgoAlto()
     {
-        Task.current.Succeed();
+        if (!ready || !isActiveAndEnabled || !tactical.isActiveAndEnabled) return false;
+        float risk = tactical.EvaluateRisk();
+        float leaveThreshold = Mathf.Min(riskToLeaveCover, riskToCover);
+        takingCover = takingCover ? risk >= leaveThreshold : risk >= riskToCover;
+        return takingCover;
+    }
+
+    [Task]
+    public void BuscarCobertura()
+    {
+        if (!ready || !isActiveAndEnabled || !tactical.isActiveAndEnabled) { Panda.Task.current.Fail(); return; }
+        tactical.TakeCover();
+        Panda.Task.current.Succeed();
+    }
+
+    [Task]
+    public void AtacarJugador()
+    {
+        if (!ready || !isActiveAndEnabled || !tactical.isActiveAndEnabled) { Panda.Task.current.Fail(); return; }
+        takingCover = false;
+        tactical.AttackPlayer();
+        Panda.Task.current.Succeed();
+    }
+
+    [Task]
+    public void EsperarJugador()
+    {
+        if (!ready || !isActiveAndEnabled || !tactical.isActiveAndEnabled) { Panda.Task.current.Fail(); return; }
+        takingCover = false;
+        tactical.Idle();
+        Panda.Task.current.Succeed();
+    }
+
+    public void setHealth(float damage)
+    {
+        GetComponent<Hp>().TakeDamage(damage);
+    }
+
+    void OnDisable()
+    {
+        ready = false;
+        if (tactical != null) tactical.Idle();
     }
 }
