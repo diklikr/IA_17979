@@ -1,6 +1,9 @@
 tree("Root")
 	fallback
 		sequence
+			SaludCritica
+			Huir
+		sequence
 			JugadorDetectado
 			RiesgoAlto
 			BuscarCobertura

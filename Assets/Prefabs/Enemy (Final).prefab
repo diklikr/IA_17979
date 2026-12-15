@@ -239,7 +239,6 @@ GameObject:
   - component: {fileID: 7688731387353591022}
   - component: {fileID: 2515394018966111290}
   - component: {fileID: 1061212786347069005}
-  - component: {fileID: 8688799200569304106}
   - component: {fileID: 3930668096966668240}
   - component: {fileID: 7950434954880288754}
   - component: {fileID: 1815915626863067415}
@@ -403,31 +402,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TacticEnemyCtrl
   player: {fileID: 0}
-  detectionRange: 10
+  detectionRange: 30
   riskToCover: 0.55
   riskToLeaveCover: 0.4
---- !u!114 &8688799200569304106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4822977340216558038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6627d9d05ec9dcd41a1e3c6b0ba85694, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CordEnemyCtrl
-  player: {fileID: 0}
-  speed: 2
-  seperatRadius: 3
-  seperatForce: 3
-  enemyIndex: 0
-  totalEnemy: 6
-  surroundRadius: 3
-  stopDistance: 0.5
-  behavior: 3
-  preferredDistance: 6
 --- !u!114 &3930668096966668240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -440,7 +417,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 417fc81d5f848134cbf0005deae3b53f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hp
-  maxHealth: 45
+  maxHealth: 80
 --- !u!114 &7950434954880288754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,10 +432,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTacticalAgent
   tactics: {fileID: 0}
   attackHitbox: {fileID: 1815915626863067415}
-  detectionRange: 10
+  detectionRange: 30
   attackRange: 3
   formationRadius: 1.4
-  retreatDistance: 5
+  retreatDistance: 50
   eyeHeight: 1
   obstacleLayers:
     serializedVersion: 2

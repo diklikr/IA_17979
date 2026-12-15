@@ -119,7 +119,6 @@ public class EnemyTacticalAgent : MonoBehaviour
         bool ready = agent != null && agent.enabled && agent.isOnNavMesh;
         if (!ready && !warnedOffMesh)
         {
-            Debug.LogError("El enemigo necesita un NavMeshAgent activo sobre un NavMesh.", this);
             warnedOffMesh = true;
         }
         if (ready) warnedOffMesh = false;
@@ -179,7 +178,9 @@ public class EnemyTacticalAgent : MonoBehaviour
         if (cover != null && TryGetReachable(cover.position, out Vector3 destination))
         {
             warnedNoCover = false;
-            if (Vector3.Distance(transform.position, destination) > agent.stoppingDistance + 0.15f)
+            Vector3 offset = transform.position - destination;
+            offset.y = 0f;
+            if (offset.magnitude > agent.stoppingDistance + 0.15f)
             {
                 recoveryStartedAt = -1f;
                 SetDestination(destination);
@@ -190,7 +191,7 @@ public class EnemyTacticalAgent : MonoBehaviour
                 if (emergencyFlee)
                 {
                     if (recoveryStartedAt < 0f) recoveryStartedAt = Time.time;
-                    if (Time.time - recoveryStartedAt >= 10f)
+                    if (Time.time - recoveryStartedAt >= 5f)
                     {
                         hp.HpRestart();
                         ReleaseCover();
@@ -205,7 +206,7 @@ public class EnemyTacticalAgent : MonoBehaviour
         ReleaseCover();
         if (emergencyFlee && !warnedNoCover)
         {
-            Debug.LogWarning("No hay cobertura accesible y disponible para recuperarse.", this);
+            Debug.LogWarning("No hay cobertura accesible y disponible dentro de retreatDistance.", this);
             warnedNoCover = true;
         }
         Vector3 away = transform.position - player.position;
@@ -232,9 +233,11 @@ public class EnemyTacticalAgent : MonoBehaviour
                 if (!TryGetReachable(point.position, out Vector3 reachable) || !IsCovered(reachable))
                     continue;
 
-                float distanceFromPlayer = Vector3.Distance(reachable, player.position);
                 float travel = Vector3.Distance(transform.position, reachable);
-                float score = emergencyFlee ? distanceFromPlayer : distanceFromPlayer - travel * 0.5f;
+                if (emergencyFlee && travel > retreatDistance) continue;
+
+                float distanceFromPlayer = Vector3.Distance(reachable, player.position);
+                float score = emergencyFlee ? -travel : distanceFromPlayer - travel * 0.5f;
                 if (score > bestScore)
                 {
                     best = point;
@@ -292,7 +295,7 @@ public class EnemyTacticalAgent : MonoBehaviour
             if (other.GetInstanceID() < GetInstanceID()) index++;
         }
         float angle = 2f * Mathf.PI * index / Mathf.Max(1, count);
-        float radius = Mathf.Min(formationRadius, attackRange * 0.8f);
+        float radius = Mathf.Min(formationRadius, attackHitbox.AttackRange * 0.8f);
         Vector3 formation = player.position + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
         if (TryGetReachable(formation, out Vector3 destination))
             SetDestination(destination);

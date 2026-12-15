@@ -29,7 +29,21 @@ public class FuzzyEnemyCtrl : MonoBehaviour, IEnemy
     void Update()
     {
         if (!tactical.isActiveAndEnabled) return;
-        if (player == null || !tactical.PlayerInRange)
+        if (player == null)
+        {
+            takingCover = false;
+            tactical.Idle();
+            return;
+        }
+
+        if (tactical.Health01 < 0.5f)
+        {
+            takingCover = true;
+            tactical.TakeCover(true);
+            return;
+        }
+
+        if (!tactical.PlayerInRange)
         {
             takingCover = false;
             tactical.Idle();
