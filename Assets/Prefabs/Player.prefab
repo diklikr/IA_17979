@@ -311,7 +311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ec0cc7cc8b3f9447ae794c477f5ffb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  enemy: {fileID: 0}
+  enemy: {fileID: 4822977340216558038, guid: 6a9fd57ed049cd54989f70447eb5b8c0, type: 3}
   moveSpeed: 8
   jumpForce: 7
   groundCheck: {fileID: 0}

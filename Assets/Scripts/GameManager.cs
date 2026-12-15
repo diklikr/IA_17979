@@ -14,13 +14,20 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (playerHp == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) playerHp = p.GetComponent<Hp>();
-        }
+        FindPlayer();
 
-        if (playerHp != null) playerHp.Died += OnPlayerDied;
+        if (playerHp != null)
+            playerHp.Died += OnPlayerDied;
+        else
+            Debug.LogError("Assign the player's Hp to GameManager.", this);
+    }
+
+    void FindPlayer()
+    {
+        if (playerHp != null) return;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) playerHp = player.GetComponent<Hp>();
     }
 
     void OnDestroy()
@@ -33,11 +40,17 @@ public class GameManager : MonoBehaviour
         if (finished || Time.time < nextCheck) return;
         nextCheck = Time.time + victoryCheckInterval;
 
-        // Only count enemies (EnemyTacticalAgent) that are still alive in the scene
-        int count = FindObjectsByType<EnemyTacticalAgent>(FindObjectsSortMode.None).Length;
-        if (count > 0) enemiesSeen = true;
+        EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
+        foreach (EnemySpawner spawner in spawners)
+        {
+            if (!spawner.FinishedSpawning) return;
+        }
 
-        if (enemiesSeen && count == 0) Finish(victoryScene);
+        int enemies = FindObjectsByType<EnemyTacticalAgent>(FindObjectsSortMode.None).Length;
+        if (enemies > 0) enemiesSeen = true;
+
+        if (enemies == 0 && (spawners.Length > 0 || enemiesSeen))
+            Finish(victoryScene);
     }
 
     void OnPlayerDied()
@@ -50,5 +63,20 @@ public class GameManager : MonoBehaviour
         if (finished) return;
         finished = true;
         SceneManager.LoadScene(scene);
+    }
+
+    public void Restart()
+    {
+        finished = false;
+        enemiesSeen = false;
+        nextCheck = 0f;
+
+        FindPlayer();
+        if (playerHp != null)
+            playerHp.HpRestart();
+
+        EnemySpawner[] spawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
+        foreach (EnemySpawner spawner in spawners)
+            spawner.RestartSpawner();
     }
 }

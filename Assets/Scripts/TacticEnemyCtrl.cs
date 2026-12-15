@@ -16,6 +16,16 @@ public class TacticEnemyCtrl : MonoBehaviour, IEnemy
     void Start()
     {
         tactical = GetComponent<EnemyTacticalAgent>();
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        tactical.tactics = FindFirstObjectByType<TTactics>();
+
+        if (player == null || tactical.tactics == null)
+        {
+            Debug.LogError("Missing tagged Player or Coberturas in the scene.", this);
+            enabled = false;
+            return;
+        }
+
         Configure();
     }
 

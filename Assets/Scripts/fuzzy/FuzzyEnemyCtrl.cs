@@ -13,6 +13,8 @@ public class FuzzyEnemyCtrl : MonoBehaviour, IEnemy
     {
         tactical = GetComponent<EnemyTacticalAgent>();
         Configure();
+        var playerObj = GameObject.FindGameObjectWithTag("Player");
+        player = playerObj != null ? playerObj.transform : null;
     }
 
     void OnEnable()

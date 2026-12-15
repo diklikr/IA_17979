@@ -41,6 +41,7 @@ public class EnemyTacticalAgent : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         hp = GetComponent<Hp>();
+        var tactics = FindFirstObjectByType<TTactics>();
     }
 
     void OnEnable()
@@ -59,8 +60,30 @@ public class EnemyTacticalAgent : MonoBehaviour
 
     public bool Initialize(Transform target)
     {
+        if (target == null)
+        {
+            Debug.LogError("Enemy has no Player assigned.", this);
+            return false;
+        }
+        Debug.Log($"Enemy target: {target.name}, root: {target.root.name}, scene: {target.gameObject.scene.name}", target);
+        Hp playerHp = target.GetComponentInParent<Hp>();
+        if (playerHp == null)
+        {
+            Debug.LogError("Player needs an Hp component.", target);
+            return false;
+        }
+
+        if (tactics == null || !tactics.gameObject.scene.IsValid())
+        {
+            Debug.LogError("Enemy needs the Level's Coberturas object.", this);
+            return false;
+        }
+
+        if (attackHitbox == null)
+            attackHitbox = GetComponentInChildren<EnemyAttackHitbox>();
+
         player = target;
-        playerRoot = player.GetComponentInParent<Hp>().transform;
+        playerRoot = playerHp.transform;
         attackHitbox.Initialize(player, transform);
         return true;
     }
