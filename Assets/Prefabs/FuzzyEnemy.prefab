@@ -379,7 +379,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7295de806c7d0b489feea169a097fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuzzyEnemyCtrl
-  player: {fileID: 0}
+  player: {fileID: 6954339583931252783, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
   detectionRange: 10
 --- !u!114 &4881423726116653682
 MonoBehaviour:
@@ -406,7 +406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 310b8e3ccb713c543b6ee8b7159a9456, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTacticalAgent
-  tactics: {fileID: 0}
+  tactics: {fileID: 6338889738798499493, guid: f0b3a623fa33fff42af83ef7f6ef1d17, type: 3}
   attackHitbox: {fileID: 5416926751000182189}
   detectionRange: 30
   attackRange: 4

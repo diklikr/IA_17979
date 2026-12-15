@@ -60,27 +60,7 @@ public class EnemyTacticalAgent : MonoBehaviour
     public bool Initialize(Transform target)
     {
         player = target;
-        if (player == null || tactics == null || attackHitbox == null)
-        {
-            Debug.LogError("Asigna player, TTactics y EnemyAttackHitbox.", this);
-            return false;
-        }
-        if (player.GetComponentInParent<Hp>() == null)
-        {
-            Debug.LogError("El jugador necesita un componente Hp.", this);
-            return false;
-        }
         playerRoot = player.GetComponentInParent<Hp>().transform;
-        if (!attackHitbox.transform.IsChildOf(transform))
-        {
-            Debug.LogError("El componente de ataque debe estar en un objeto hijo del enemigo.", this);
-            return false;
-        }
-        if (!attackHitbox.isActiveAndEnabled)
-        {
-            Debug.LogError("El objeto y el componente de la hitbox deben estar activos.", this);
-            return false;
-        }
         attackHitbox.Initialize(player, transform);
         return true;
     }

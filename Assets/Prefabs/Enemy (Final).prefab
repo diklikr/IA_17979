@@ -401,7 +401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8736451de4fb884eb288e5fc61bb1b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TacticEnemyCtrl
-  player: {fileID: 0}
+  player: {fileID: 6954339583931252783, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
   detectionRange: 30
   riskToCover: 0.55
   riskToLeaveCover: 0.4
@@ -430,7 +430,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 310b8e3ccb713c543b6ee8b7159a9456, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTacticalAgent
-  tactics: {fileID: 0}
+  tactics: {fileID: 6338889738798499493, guid: f0b3a623fa33fff42af83ef7f6ef1d17, type: 3}
   attackHitbox: {fileID: 1815915626863067415}
   detectionRange: 30
   attackRange: 3
