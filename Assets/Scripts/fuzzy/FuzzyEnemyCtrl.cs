@@ -12,9 +12,19 @@ public class FuzzyEnemyCtrl : MonoBehaviour, IEnemy
     void Start()
     {
         tactical = GetComponent<EnemyTacticalAgent>();
+
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        player = playerObject != null ? playerObject.transform : null;
+        tactical.tactics = FindFirstObjectByType<TTactics>();
+
+        if (player == null || tactical.tactics == null)
+        {
+            Debug.LogError("Missing Player or Coberturas in Level.", this);
+            enabled = false;
+            return;
+        }
+
         Configure();
-        var playerObj = GameObject.FindGameObjectWithTag("Player");
-        player = playerObj != null ? playerObj.transform : null;
     }
 
     void OnEnable()

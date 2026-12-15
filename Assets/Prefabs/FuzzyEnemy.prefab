@@ -380,7 +380,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuzzyEnemyCtrl
   player: {fileID: 6954339583931252783, guid: a8f0299fb4cb7614baf0acf53b280cc2, type: 3}
-  detectionRange: 10
+  detectionRange: 30
 --- !u!114 &4881423726116653682
 MonoBehaviour:
   m_ObjectHideFlags: 0
